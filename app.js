@@ -1,77 +1,92 @@
-let program = [
-  { id: 1, type: 'createCube', color: '#00ff88' },
-  { id: 2, type: 'rotate', val: 45 },
-  { id: 3, type: 'moveX', val: 1.5 }
-];
+// 1. Eigene Scratch-Blöcke definieren
+Blockly.common.defineBlocksWithJsonArray([
+  {
+    "type": "create_cube",
+    "message0": "erstelle Würfel in Farbe %1",
+    "args0": [{ "type": "field_colour", "name": "COLOR", "colour": "#00ff88" }],
+    "previousStatement": null, "nextStatement": null, "colour": "#4c97ff"
+  },
+  {
+    "type": "create_sphere",
+    "message0": "erstelle Kugel in Farbe %1",
+    "args0": [{ "type": "field_colour", "name": "COLOR", "colour": "#ffab19" }],
+    "previousStatement": null, "nextStatement": null, "colour": "#4c97ff"
+  },
+  {
+    "type": "move_x",
+    "message0": "gehe %1 Schritte nach rechts",
+    "args0": [{ "type": "field_number", "name": "VAL", "value": 1 }],
+    "previousStatement": null, "nextStatement": null, "colour": "#9966ff"
+  },
+  {
+    "type": "rotate_obj",
+    "message0": "drehe um %1 Grad",
+    "args0": [{ "type": "field_number", "name": "DEG", "value": 15 }],
+    "previousStatement": null, "nextStatement": null, "colour": "#9966ff"
+  },
+  {
+    "type": "repeat_times",
+    "message0": "wiederhole %1 mal %2 %3",
+    "args0": [
+      { "type": "field_number", "name": "TIMES", "value": 10, "min": 1 },
+      { "type": "input_dummy" },
+      { "type": "input_statement", "name": "DO" }
+    ],
+    "previousStatement": null, "nextStatement": null, "colour": "#ffab19"
+  },
+  {
+    "type": "wait_sec",
+    "message0": "warte %1 Sekunden",
+    "args0": [{ "type": "field_number", "name": "SEC", "value": 0.1, "min": 0 }],
+    "previousStatement": null, "nextStatement": null, "colour": "#ffab19"
+  }
+]);
 
-function addBlock(type) {
-  const defaults = {
-    createCube: { color: '#00ff88' }, createSphere: { color: '#4c97ff' },
-    moveX: { val: 1 }, moveY: { val: 1 }, rotate: { val: 45 },
-    setColor: { color: '#ffab19' }, wait: { val: 0.5 }
-  };
-  program.push({ id: Date.now() + Math.random(), type, ...defaults[type] });
-  renderWorkspace();
-}
+// 2. Code-Übersetzer (Blöcke -> JavaScript)
+const jsGen = Blockly.JavaScript;
+jsGen.forBlock['create_cube'] = b => `createCube('${b.getFieldValue('COLOR')}');\n`;
+jsGen.forBlock['create_sphere'] = b => `createSphere('${b.getFieldValue('COLOR')}');\n`;
+jsGen.forBlock['move_x'] = b => `moveX(${b.getFieldValue('VAL')});\n`;
+jsGen.forBlock['rotate_obj'] = b => `rotateObj(${b.getFieldValue('DEG')});\n`;
+jsGen.forBlock['wait_sec'] = b => `await wait(${b.getFieldValue('SEC')});\n`;
+jsGen.forBlock['repeat_times'] = function(b) {
+  const times = b.getFieldValue('TIMES');
+  const branch = jsGen.statementToCode(b, 'DO');
+  return `for(let i=0; i<${times}; i++) {\n${branch}}\n`;
+};
 
-function updateVal(id, key, newVal) {
-  const block = program.find(b => b.id === id);
-  if (block) block[key] = key === 'color' ? newVal : parseFloat(newVal) || 0;
-}
+// 3. Toolbox (Kategorien links wie bei Scratch)
+const toolbox = {
+  "kind": "categoryToolbox",
+  "contents": [
+    { "kind": "category", "name": "3D-Objekte", "colour": "#4c97ff", "contents": [
+      { "kind": "block", "type": "create_cube" },
+      { "kind": "block", "type": "create_sphere" }
+    ]},
+    { "kind": "category", "name": "Bewegung", "colour": "#9966ff", "contents": [
+      { "kind": "block", "type": "move_x" },
+      { "kind": "block", "type": "rotate_obj" }
+    ]},
+    { "kind": "category", "name": "Steuerung", "colour": "#ffab19", "contents": [
+      { "kind": "block", "type": "repeat_times" },
+      { "kind": "block", "type": "wait_sec" }
+    ]}
+  ]
+};
 
-function removeBlock(id) {
-  program = program.filter(b => b.id !== id);
-  renderWorkspace();
-}
+// 4. Scratch-Optik ("zelos" Renderer) starten
+const workspace = Blockly.inject('blocklyDiv', {
+  toolbox: toolbox,
+  renderer: 'zelos',
+  trashcan: true,
+  zoom: { controls: true, wheel: true }
+});
 
-let draggedIndex = null;
-
-function renderWorkspace() {
-  const list = document.getElementById('program-list');
-  list.innerHTML = '';
-  
-  program.forEach((block, index) => {
-    const div = document.createElement('div');
-    div.className = 'active-block';
-    div.draggable = true;
-
-    if (['createCube', 'createSphere'].includes(block.type)) div.classList.add('cat-3d');
-    else if (['moveX', 'moveY', 'rotate'].includes(block.type)) div.classList.add('cat-move');
-    else if (block.type === 'setColor') div.classList.add('cat-look');
-    else div.classList.add('cat-ctrl');
-
-    let html = '<div class="block-inputs">';
-    if (block.type === 'createCube') html += `🧊 Würfel <input type="color" value="${block.color}" onchange="updateVal(${block.id}, 'color', this.value)">`;
-    else if (block.type === 'createSphere') html += `⚽ Kugel <input type="color" value="${block.color}" onchange="updateVal(${block.id}, 'color', this.value)">`;
-    else if (block.type === 'moveX') html += `➡️ Bewege X <input type="number" step="0.5" value="${block.val}" onchange="updateVal(${block.id}, 'val', this.value)">`;
-    else if (block.type === 'moveY') html += `⬆️ Bewege Y <input type="number" step="0.5" value="${block.val}" onchange="updateVal(${block.id}, 'val', this.value)">`;
-    else if (block.type === 'rotate') html += `🔄 Drehe <input type="number" step="15" value="${block.val}" onchange="updateVal(${block.id}, 'val', this.value)"> °`;
-    else if (block.type === 'setColor') html += `🎨 Farbe <input type="color" value="${block.color}" onchange="updateVal(${block.id}, 'color', this.value)">`;
-    else if (block.type === 'wait') html += `⏳ Warte <input type="number" step="0.1" value="${block.val}" onchange="updateVal(${block.id}, 'val', this.value)"> s`;
-    
-    html += `</div><button class="delete-btn" onclick="removeBlock(${block.id})">✕</button>`;
-    div.innerHTML = html;
-
-    div.addEventListener('dragstart', () => { draggedIndex = index; div.classList.add('dragging'); });
-    div.addEventListener('dragend', () => div.classList.remove('dragging'));
-    div.addEventListener('dragover', e => e.preventDefault());
-    div.addEventListener('drop', () => {
-      if (draggedIndex !== null && draggedIndex !== index) {
-        const moved = program.splice(draggedIndex, 1)[0];
-        program.splice(index, 0, moved);
-        renderWorkspace();
-      }
-    });
-    list.appendChild(div);
-  });
-}
-
-// Three.js Szene
+// 5. Three.js 3D-Bühne
 const container = document.getElementById('canvas3d');
 const scene = new THREE.Scene();
-scene.background = new THREE.Color(0x0f0f18);
-
-const grid = new THREE.GridHelper(10, 10, 0x2d2d44, 0x1e1e2f);
+scene.background = new THREE.Color(0x13131f);
+const grid = new THREE.GridHelper(10, 10, 0x4c97ff, 0x2d2d44);
 grid.position.y = -1.5;
 scene.add(grid);
 
@@ -86,47 +101,35 @@ container.appendChild(renderer.domElement);
 const light = new THREE.DirectionalLight(0xffffff, 1.2);
 light.position.set(3, 6, 5);
 scene.add(light);
-scene.add(new THREE.AmbientLight(0x505060));
+scene.add(new THREE.AmbientLight(0x606070));
 
 let objects = [];
 let activeObj = null;
-
-function animate() {
-  requestAnimationFrame(animate);
-  renderer.render(scene, camera);
-}
+function animate() { requestAnimationFrame(animate); renderer.render(scene, camera); }
 animate();
 
-function resetScene() {
-  objects.forEach(obj => scene.remove(obj));
-  objects = [];
-  activeObj = null;
+// Funktionen für die Blöcke
+function resetScene() { objects.forEach(o => scene.remove(o)); objects = []; activeObj = null; }
+function createCube(color) {
+  const m = new THREE.Mesh(new THREE.BoxGeometry(), new THREE.MeshStandardMaterial({ color }));
+  scene.add(m); objects.push(m); activeObj = m;
 }
-
-async function runProgram() {
-  resetScene();
-  for (const block of program) {
-    if (block.type === 'createCube') {
-      const mesh = new THREE.Mesh(new THREE.BoxGeometry(), new THREE.MeshStandardMaterial({ color: block.color }));
-      scene.add(mesh); objects.push(mesh); activeObj = mesh;
-    } else if (block.type === 'createSphere') {
-      const mesh = new THREE.Mesh(new THREE.SphereGeometry(0.6, 32, 32), new THREE.MeshStandardMaterial({ color: block.color }));
-      scene.add(mesh); objects.push(mesh); activeObj = mesh;
-    } else if (block.type === 'moveX' && activeObj) {
-      activeObj.position.x += block.val;
-    } else if (block.type === 'moveY' && activeObj) {
-      activeObj.position.y += block.val;
-    } else if (block.type === 'rotate' && activeObj) {
-      const rad = block.val * (Math.PI / 180);
-      activeObj.rotation.x += rad; activeObj.rotation.y += rad;
-    } else if (block.type === 'setColor' && activeObj) {
-      activeObj.material.color.set(block.color);
-    } else if (block.type === 'wait') {
-      await new Promise(r => setTimeout(r, block.val * 1000));
-      continue;
-    }
-    await new Promise(r => setTimeout(r, 250));
+function createSphere(color) {
+  const m = new THREE.Mesh(new THREE.SphereGeometry(0.6, 32, 32), new THREE.MeshStandardMaterial({ color }));
+  scene.add(m); objects.push(m); activeObj = m;
+}
+function moveX(v) { if (activeObj) activeObj.position.x += v; }
+function rotateObj(deg) {
+  if (activeObj) {
+    const r = deg * (Math.PI / 180);
+    activeObj.rotation.x += r; activeObj.rotation.y += r;
   }
 }
+const wait = sec => new Promise(r => setTimeout(r, sec * 1000));
 
-renderWorkspace();
+async function runCode() {
+  resetScene();
+  const code = jsGen.workspaceToCode(workspace);
+  const asyncFn = new Function(`return (async () => {\n${code}\n})()`);
+  await asyncFn();
+}

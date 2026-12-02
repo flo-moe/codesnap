@@ -2,9 +2,10 @@
 <html lang="de">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>CodeSnap – 3D & KI Block-Editor</title>
+  <title>CodeSnap – 3D Scratch-Editor</title>
   <link rel="stylesheet" href="style.css">
+  <!-- Blockly (Scratch-Engine) & Three.js (3D-Engine) -->
+  <script src="https://unpkg.com"></script>
   <script src="https://cloudflare.com"></script>
 </head>
 <body>
@@ -17,39 +18,19 @@
         <line x1="12" y1="22.08" x2="12" y2="12"></line>
       </svg>
       Code<span>Snap</span>
-      <span class="badge">Alpha v0.2</span>
+      <span class="badge">Scratch-Engine</span>
     </div>
-    <div class="hint">Blöcke ziehen zum Sortieren ↕️</div>
+    <div class="controls">
+      <button class="run" onclick="runCode()">🚩 Start</button>
+      <button class="reset" onclick="resetScene()">🛑 Stopp</button>
+    </div>
   </header>
 
   <div id="main">
-    <div id="palette">
-      <h3>3D-Objekte</h3>
-      <div class="block-btn cat-3d" onclick="addBlock('createCube')">🧊 Würfel erstellen</div>
-      <div class="block-btn cat-3d" onclick="addBlock('createSphere')">⚽ Kugel erstellen</div>
-      
-      <h3>Bewegung</h3>
-      <div class="block-btn cat-move" onclick="addBlock('moveX')">➡️ Bewege X um</div>
-      <div class="block-btn cat-move" onclick="addBlock('moveY')">⬆️ Bewege Y um</div>
-      <div class="block-btn cat-move" onclick="addBlock('rotate')">🔄 Drehe um°</div>
-
-      <h3>Aussehen & Zeit</h3>
-      <div class="block-btn cat-look" onclick="addBlock('setColor')">🎨 Setze Farbe</div>
-      <div class="block-btn cat-ctrl" onclick="addBlock('wait')">⏳ Warte Sek.</div>
-    </div>
-
-    <div id="workspace">
-      <h3>Dein Programm</h3>
-      <div id="program-list"></div>
-    </div>
-
-    <div id="stage-container">
-      <div id="controls">
-        <button class="run" onclick="runProgram()">▶ Start</button>
-        <button class="reset" onclick="resetScene()">⏹ Reset</button>
-      </div>
-      <div id="canvas3d"></div>
-    </div>
+    <!-- Hier erscheint der echte Scratch-Editor -->
+    <div id="blocklyDiv"></div>
+    <!-- Rechts die 3D-Bühne -->
+    <div id="canvas3d"></div>
   </div>
 
   <script src="app.js"></script>
