@@ -1,0 +1,47 @@
+* { box-sizing: border-box; }
+body {
+  margin: 0; font-family: system-ui, sans-serif; display: flex;
+  flex-direction: column; height: 100vh; background: #13131f; color: white; overflow: hidden;
+}
+header {
+  height: 54px; background: #1e1e2f; border-bottom: 2px solid #2d2d44;
+  display: flex; align-items: center; justify-content: space-between; padding: 0 20px;
+}
+.brand { display: flex; align-items: center; gap: 10px; font-size: 1.3rem; font-weight: 800; }
+.brand span { color: #4c97ff; }
+.badge { background: #2d2d44; color: #a6accd; font-size: 0.75rem; padding: 3px 8px; border-radius: 12px; }
+.hint { font-size: 0.85rem; color: #888ea8; }
+
+#main { display: flex; flex: 1; overflow: hidden; }
+#palette { width: 240px; background: #1a1a28; padding: 15px; border-right: 2px solid #2d2d44; overflow-y: auto; }
+h3 { margin-top: 0; font-size: 0.85rem; text-transform: uppercase; color: #888ea8; letter-spacing: 1px; }
+
+.block-btn {
+  padding: 10px 12px; margin-bottom: 10px; border-radius: 8px;
+  cursor: pointer; user-select: none; font-weight: 600; font-size: 0.9rem;
+}
+.cat-3d { background: #4c97ff; box-shadow: 0 3px 0 #2b6cb0; }
+.cat-move { background: #9966ff; box-shadow: 0 3px 0 #6b46c1; }
+.cat-look { background: #ffab19; box-shadow: 0 3px 0 #b7791f; color: #1a1a28; }
+.cat-ctrl { background: #ff6680; box-shadow: 0 3px 0 #c53030; }
+
+#workspace { flex: 1; padding: 20px; background: #13131f; overflow-y: auto; }
+.active-block {
+  padding: 10px 14px; margin-bottom: 6px; border-radius: 8px;
+  display: flex; justify-content: space-between; align-items: center; max-width: 420px;
+  font-weight: 600; font-size: 0.9rem; cursor: grab; border-left: 6px solid rgba(0,0,0,0.25);
+}
+.active-block.dragging { opacity: 0.4; }
+.block-inputs { display: flex; align-items: center; gap: 6px; }
+.block-inputs input {
+  width: 55px; padding: 3px; border-radius: 4px; border: none;
+  background: rgba(255,255,255,0.9); color: #13131f; font-weight: bold; text-align: center;
+}
+.block-inputs input[type="color"] { width: 32px; height: 24px; padding: 0; cursor: pointer; }
+.delete-btn { background: rgba(0,0,0,0.25); border: none; color: inherit; border-radius: 4px; cursor: pointer; padding: 4px 8px; }
+
+#stage-container { width: 460px; display: flex; flex-direction: column; border-left: 2px solid #2d2d44; background: #0f0f18; }
+#controls { padding: 10px 15px; background: #1a1a28; display: flex; gap: 10px; border-bottom: 2px solid #2d2d44; }
+button.run { background: #10b981; color: white; border: none; padding: 8px 18px; border-radius: 6px; font-weight: bold; cursor: pointer; }
+button.reset { background: #ef4444; color: white; border: none; padding: 8px 18px; border-radius: 6px; font-weight: bold; cursor: pointer; }
+#canvas3d { flex: 1; width: 100%; }

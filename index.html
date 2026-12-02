@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CodeSnap – 3D & KI Block-Editor</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cloudflare.com"></script>
+</head>
+<body>
+
+  <header>
+    <div class="brand">
+      <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#4c97ff" stroke-width="2.5">
+        <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path>
+        <polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline>
+        <line x1="12" y1="22.08" x2="12" y2="12"></line>
+      </svg>
+      Code<span>Snap</span>
+      <span class="badge">Alpha v0.2</span>
+    </div>
+    <div class="hint">Blöcke ziehen zum Sortieren ↕️</div>
+  </header>
+
+  <div id="main">
+    <div id="palette">
+      <h3>3D-Objekte</h3>
+      <div class="block-btn cat-3d" onclick="addBlock('createCube')">🧊 Würfel erstellen</div>
+      <div class="block-btn cat-3d" onclick="addBlock('createSphere')">⚽ Kugel erstellen</div>
+      
+      <h3>Bewegung</h3>
+      <div class="block-btn cat-move" onclick="addBlock('moveX')">➡️ Bewege X um</div>
+      <div class="block-btn cat-move" onclick="addBlock('moveY')">⬆️ Bewege Y um</div>
+      <div class="block-btn cat-move" onclick="addBlock('rotate')">🔄 Drehe um°</div>
+
+      <h3>Aussehen & Zeit</h3>
+      <div class="block-btn cat-look" onclick="addBlock('setColor')">🎨 Setze Farbe</div>
+      <div class="block-btn cat-ctrl" onclick="addBlock('wait')">⏳ Warte Sek.</div>
+    </div>
+
+    <div id="workspace">
+      <h3>Dein Programm</h3>
+      <div id="program-list"></div>
+    </div>
+
+    <div id="stage-container">
+      <div id="controls">
+        <button class="run" onclick="runProgram()">▶ Start</button>
+        <button class="reset" onclick="resetScene()">⏹ Reset</button>
+      </div>
+      <div id="canvas3d"></div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
