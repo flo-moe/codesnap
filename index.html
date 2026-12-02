@@ -2,37 +2,25 @@
 <html lang="de">
 <head>
   <meta charset="UTF-8">
-  <title>CodeSnap – 3D Scratch-Editor</title>
-  <link rel="stylesheet" href="style.css">
-  <!-- Blockly (Scratch-Engine) & Three.js (3D-Engine) -->
-  <script src="https://unpkg.com"></script>
-  <script src="https://cloudflare.com"></script>
+  <title>CodeSnap – Powered by Snap!</title>
+  <style>
+    body, html { margin: 0; padding: 0; height: 100%; overflow: hidden; background: #1e1e2f; font-family: sans-serif; }
+    header {
+      height: 46px; background: #252538; color: white; display: flex;
+      align-items: center; justify-content: space-between; padding: 0 20px; border-bottom: 2px solid #4c97ff;
+    }
+    .brand { font-weight: 800; font-size: 1.2rem; }
+    .brand span { color: #4c97ff; }
+    iframe { width: 100%; height: calc(100vh - 46px); border: none; }
+  </style>
 </head>
 <body>
-
   <header>
-    <div class="brand">
-      <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#4c97ff" stroke-width="2.5">
-        <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path>
-        <polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline>
-        <line x1="12" y1="22.08" x2="12" y2="12"></line>
-      </svg>
-      Code<span>Snap</span>
-      <span class="badge">Scratch-Engine</span>
-    </div>
-    <div class="controls">
-      <button class="run" onclick="runCode()">🚩 Start</button>
-      <button class="reset" onclick="resetScene()">🛑 Stopp</button>
-    </div>
+    <div class="brand">Code<span>Snap</span> Studio</div>
+    <div style="font-size: 0.85rem; color: #a6accd;">Eigene 3D- & KI-Erweiterung</div>
   </header>
 
-  <div id="main">
-    <!-- Hier erscheint der echte Scratch-Editor -->
-    <div id="blocklyDiv"></div>
-    <!-- Rechts die 3D-Bühne -->
-    <div id="canvas3d"></div>
-  </div>
-
-  <script src="app.js"></script>
+  <!-- Lädt Snap! direkt in deine Webseite -->
+  <iframe src="https://berkeley.edu"></iframe>
 </body>
 </html>
